@@ -75,6 +75,14 @@ async function fetchAnalysis() {
   });
 
   const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(`API错误 ${response.status}: ${data.error?.message || "请检查 API Key 是否正确"}`);
+  }
+  if (!data.content) {
+    throw new Error(`返回数据格式异常: ${JSON.stringify(data)}`);
+  }
+
   const textContent = data.content
     .filter((b) => b.type === "text")
     .map((b) => b.text)
